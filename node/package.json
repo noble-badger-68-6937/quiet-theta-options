@@ -1,0 +1,1 @@
+{"description":"Defined-risk put credit spread options bot for predicted.gg","name":"quiet-theta-options","private":true,"scripts":{"bind":"node bind.mjs","bot":"node bot.mjs","selftest":"node bot.mjs --selftest"},"type":"module","version":"1.0.0"}

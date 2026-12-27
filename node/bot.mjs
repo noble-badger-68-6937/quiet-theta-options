@@ -168,7 +168,8 @@ class Bot {
     const status = String(o.status ?? 'accepted');
     this.log(`${side} ${qty} ${symbol} id=${clientOrderId} ` +
       `status=${status} price=${Number.isFinite(price) ? price : '?'}`);
-    if (/fill/.test(status)) this.state.fills += 1;
+    // Market orders fill on acceptance here; a refusal throws instead.
+    if (/fill|accept/.test(status)) this.state.fills += 1;
     this.save();
     return { status, price: Number.isFinite(price) ? price : null,
              order: o };
@@ -383,7 +384,7 @@ class Bot {
     const positions = new Map((posList.items ?? []).map((p) => [
       String(p.symbol),
       { qty: Number(p.qty), markPrice: p.mark_price,
-        avgPrice: p.avg_price ?? p.average_price ?? p.cost_basis },
+        avgPrice: p.avg_cost ?? p.avg_price ?? p.average_price },
     ]));
     this.log(`equity=${equity.toFixed(2)} fills=${this.state.fills} ` +
       `positions=${[...positions.keys()].join(',') || 'none'}`);
